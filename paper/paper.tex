@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={The Galois-Rayleigh Moment Sandwich, Hadamard-Walsh Multi-Rank Schur Borders, Non-Cyclic Kronecker-Weber Abelian Hierarchies, and Exact Multi-Quadratic / Composite-Cyclotomic LDLT Realizations for Real Equiangular Lines},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{The Galois--Rayleigh Moment Sandwich, Hadamard--Walsh Multi-Rank\\
+Schur Borders, Non-Cyclic Kronecker--Weber Abelian Hierarchies,\\
+and Exact Multi-Quadratic / Composite-Cyclotomic $LDL^T$\\
+Realizations for Real Equiangular Lines}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{8 December 2026}
+\emergencystretch=1.8em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve three fundamental structural problems left open by the arbitrary-degree cyclic-Galois theory of real equiangular lines~\cite{Eriksson2026_3RT8}: breaking the asymptotic multiplicity barrier $N \le \frac{m}{m-1} d$ without Ramsey constants, eliminating the Schur-limited phase boundary on Gauss-period consecutive-dimension intervals, and realizing non-cyclic abelian Galois groups inside $\Q(\zeta_n)^+$ with exact all-$t$ sharpness.
+First (Theorem~\ref{thm:rayleigh}), by applying the positive-cone inequality $\sum y_i^2 \le (\sum y_i)^2$ to the non-negative spectral gaps $y_i = \mu - \lambda_i \ge 0$ of the $r = N - m\ell$ non-conjugate eigenvalues of $A = I_N + S$, we derive a dual upper-moment obstruction $E_\mu(N, d) \coloneqq r(r-1)\mu^2 - 2(r-1)S_1\mu + S_1^2 - S_2 \ge 0$ that sandwiches $(S_1, S_2)$ opposite to the Cauchy--Schwarz bound $F_\mu(N, d) \ge 0$. Whenever $T_1 < 2m$, $E_\mu \ge 0$ yields the completely explicit, Ramsey-free sub-multiplicity linear bound $N_\alpha(d) < \frac{m\mu - T_1}{(m-1)\mu - T_1 + 2}\,d + C_\mu$ for every $d \ge 1$ (with $C_\mu \coloneqq \frac{T_2}{m} + 2\mu + \frac{2\mu\max(-T_1,0)}{m}$ and slope $<\frac{m}{m-1}$, giving $\frac{5-\sqrt{5}}{2} \approx 1.382$ vs.\ $2$ at $\alpha = 1/\sqrt{5}$, and proving exact finite-dimensional bounds such as $N_{1/\sqrt{5}}(4) = 6$, $N_{1/\sqrt{5}}(5) \le 7$, $N_{1/\sqrt{5}}(6) \le 8$ where $F_\mu > 0$ fails), accompanied by the universal cubic-trace congruence $\Tr(A^3) \equiv N^3 \pmod{12}$.
+Second (Theorem~\ref{thm:hadamard}), using $r \le h - 1$ mutually orthogonal Sylvester--Hadamard sign vectors $w_j \perp \mathbf{1}_t$ ($h \mid t$), we construct multi-rank orthogonal Schur-complement borders valid for \emph{arbitrary} (not necessarily regular) symmetric $\pm 1$ seeds $A$, whose generalized Schur complement satisfies $S_{\mathrm{Schur}}^{(r)} \succeq (t\mu - 2)I_u - \frac{n}{\mu}\diag(J_{u_1}, \dots, J_{u_r})$, boosting the Schur slope to $r\mu^2/n$. For every even degree $m = 2r_0 \ge 4$ and every prime $p \equiv 1 \pmod{2m}$, taking $h = 2^a \mid t$ with $h - 1 \ge \frac{m}{2} + 1$ proves $\mathrm{slope}_{\mathrm{Schur}}^{(r)} > r \ge \frac{m+1}{2} > \mathrm{slope}_{\mathrm{Gal}}(m, p)$ uniformly across all infinitely many primes, completely eliminating the Schur-limited phase (shattering $(4, 97)$: $0.96\times \to 2.49\times$; $(6, 37)$: $0.97\times \to 5.13\times$; $(8, 97)$ at least primitive root $g=5$: $0.74\times \to 4.37\times$).
+Third (Theorem~\ref{thm:conf-tensor}), $s$-fold tensor products $\bigotimes_{i=1}^s (I_{2h_i} + C_{2h_i})$ of multiplicatively independent symmetric conference matrices realize the elementary abelian Galois group $(\Z/2\Z)^s$ of degree $m = 2^s$ with zero trivial remainder, exact conference saturation $(T_1, T_2) = (m, mn)$, all-$t \ge 1$ sharpness $N_\alpha((2^s t - 1)\prod h_i) = 2^s t \prod h_i$, and Hadamard consecutive-dimension intervals for all $2^s \mid t$, contrasted with the sharp non-disjoint collapse $C_6 \otimes C_6$ to $(y+4)(y^2 - 12y + 16)$.
+Fourth (Theorem~\ref{thm:dp-tensor}), composite-conductor tensor products $D_{p_1} \otimes \dots \otimes D_{p_s}$ realize non-cyclic abelian Galois groups $\prod_{i=1}^s (\Z/\frac{p_i-1}{2}\Z)$ inside $\Q(\zeta_{p_1\cdots p_s})^+$ via global modulus-maximum uniqueness, achieving all-$t \ge 1$ sharpness $N_\alpha(nt - 2^s) = nt$ for every pair $5 \le p_1 < p_2$, every triple $5 \le p_1 < p_2 < p_3$, and every quadruple with $p_1 \ge 7$.
+Fifth (Theorem~\ref{thm:certs}), an AST-audited pure-$\Z/\Q$ verifier ($426$ exact assertions, $0$ floats, $0$ \texttt{ast.Div}, $5/5$ adversarial \texttt{pytest}) certifies $23$ exact $\Q[y]/(f(y))$ Rayleigh separations and five full $N \times N$ entry-by-entry $P G P^T = L D L^T$ reconstructions---including three rank-$3$ Hadamard borders ($N = 29, 37, 38$), biquadratic $C_6 \otimes C_{14}$ ($N = 84, d = 63$, $\Gal \cong (\Z/2\Z)^2$), and composite $D_5 \otimes D_7$ ($N = 35, d = 31$, $\Gal \cong \Z/2\Z \times \Z/3\Z$)---backed by $24$ standalone Mathlib-free Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In real Euclidean space $\R^d$, a family of $N$ equiangular lines at common cosine $\alpha = 1/(\mu - 1) \in (0, 1)$ ($\mu > 2$) corresponds to a symmetric shifted Seidel matrix $A = I_N + S \in \{-1, +1\}^{N \times N}$ ($A_{ii} = +1$) satisfying
+\begin{equation}\label{eq:gram}
+  G \;=\; \mu I_N - A \;\succeq\; 0, \qquad \rank(G) \;\le\; d,
+\end{equation}
+so that $\lambda_{\max}(A) \le \mu$ and, for $N > d$, $\mu$ occurs as an eigenvalue of $A$ with multiplicity at least $\ell \coloneqq N - d \ge 1$~\cite{vanLintSeidel1966,LemmensSeidel1973,GreavesKMS2016}. While Jiang, Tidor, Yao, Zhang, and Zhao~\cite{JTYZZ2021} determined the asymptotic limit $N_\alpha(d) = \lfloor \frac{k}{k-1}(d-1)\rfloor$ if the spectral-radius order $k(\lambda) < \infty$ (where $\lambda = (1-\alpha)/(2\alpha)$) and $N_\alpha(d) = d + o(d)$ if $k(\lambda) = \infty$ (following~\cite{BDKS2018,BukhCox2020}), their threshold $d_0(\alpha)$ is non-effective due to Ramsey-type arguments. In particular, at $\alpha = 1/\sqrt{5}$ we have $\lambda = (\sqrt{5}-1)/2 < 1$, so $k(\lambda) = \infty$ and JTYZZ yields the non-effective asymptotic $N_{1/\sqrt{5}}(d) = d + o(d)$.
+
+In our companion work~\cite{Eriksson2026_3RT8} (building on~\cite{Eriksson2026_2PKV}), we introduced an effective, Ramsey-free algebraic-spectral theory for real algebraic integers $\mu \in \cO_K$ of arbitrary degree $m = [\Q(\mu):\Q] \ge 2$ via the Master Cauchy--Schwarz Galois-Trace inequality $F_\mu(N, d) = (N^2 - \ell T_2)(N - m\ell) - (N - \ell T_1)^2 \ge 0$, all-prime Chebyshev--cosecant circulants $D_p$, cyclic Gauss-period hierarchies, and rank-$1$ Schur-complement borders. That framework left open three structural barriers:
+\begin{enumerate}
+  \item \emph{The asymptotic multiplicity ceiling:} For fixed $\mu$ as $d \to \infty$, $N^2 \gg \ell T_2$, so $F_\mu(N, d) \ge 0$ collapses asymptotically to bare multiplicity $N \le \frac{m}{m-1} d$ (e.g., $2d$ for quadratic $\alpha = 1/\sqrt{5}$, and $F_{\mu_5}(7, 4) = +12 > 0$ fails even to exclude $7$ lines in $\R^4$).
+  \item \emph{The Schur-limited phase boundary:} Rank-$1$ Schur borders ($z = \mathbf{1}_n \otimes w_t$) achieve slope $\mu^2/(n - \mu)$, which drops below the Galois-trace slope on even-degree Gauss-period families such as $(m, p) = (4, 97)$ ($0.956\times$), $(6, 37)$ ($0.967\times$), and $(8, 97)$ ($0.744\times$).
+  \item \emph{Cyclic Galois restriction:} Both $D_p$ and prime-conductor Gauss periods live inside $\Q(\zeta_p)^+$ and realize only \emph{cyclic} Galois groups $\Z/m\Z$.
+\end{enumerate}
+
+This paper resolves all three barriers in Theorems~\ref{thm:rayleigh}--\ref{thm:certs}.
+
+\paragraph{Honest Verification Scope.}
+All mathematical proofs of Theorems~\ref{thm:rayleigh}--\ref{thm:certs} are completely self-contained below.
+Two independent machine artifacts accompany the manuscript:
+(i) a standalone Mathlib-free Lean~4.36.0 library \texttt{HadamardRayleigh} ($24$ theorems across four modules, compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero custom axioms: $20/24$ choice-free, $4/24$ using only standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]}) formalizing the discrete $\ell_2 \le \ell_1$ positive-cone inequality over \texttt{List Int}, the Rayleigh identity and sub-multiplicity slope inequality, the mod-$12$ cubic-trace polynomial identity, Hadamard $H_4$ orthogonality and block Loewner bounds, uniform even-degree Hadamard dominance, all-$t$ $s$-fold conference-tensor obstructions, and all-$t$ pair/triple/quadruple $D_p$-tensor obstructions (Lean does not formalize $\R$-valued spectral theory or Galois theory);
+(ii) a self-auditing pure-stdlib Python verifier \texttt{scripts/\allowbreak verify\_\allowbreak hadamard\_\allowbreak rayleigh.py} ($426$ exact assertions, $0$ float literals, $0$ \texttt{float()} calls, $0$ \texttt{ast.Div} operators) certifying $23$ exact $\Q[y]/(f(y))$ Rayleigh separations, $24$ mod-$12$ Seidel cubic-trace checks, $5$ full $N \times N$ entry-by-entry $P G P^T = L D L^T$ reconstructions (including $84 \times 84$ degree-$4$ $C_6 \otimes C_{14}$ and $35 \times 35$ degree-$6$ $D_5 \otimes D_7$), and $5/5$ adversarial \texttt{pytest} tests.
+
+\section{The Galois--Rayleigh Moment Sandwich and Mod-12 Cubic Trace}
+\label{sec:rayleigh}
+
+Let $\mu > 2$ be a real algebraic integer of degree $m = [\Q(\mu):\Q] \ge 2$ with $T_1 = \Tr_{\Q(\mu)/\Q}(\mu)$ and $T_2 = \Tr_{\Q(\mu)/\Q}(\mu^2)$, and set $\alpha = 1/(\mu - 1)$. For $N$ equiangular lines in $\R^d$ at cosine $\alpha$ with excess $\ell = N - d \ge 1$ and remainder count $r \coloneqq N - m\ell \ge 1$, denote the remainder eigenvalue power sums by
+\[
+  S_1 \;\coloneqq\; N - \ell T_1 \;=\; \sum_{i=1}^r \lambda_i, \qquad
+  S_2 \;\coloneqq\; N^2 - \ell T_2 \;=\; \sum_{i=1}^r \lambda_i^2.
+\]
+
+\begin{theorem}[The Galois--Rayleigh Moment Sandwich, Sub-Multiplicity Law \& Mod-12 Congruence]
+\label{thm:rayleigh}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Dual Rayleigh-cone inequality and moment sandwich:} Whenever $N$ equiangular lines exist in $\R^d$ at cosine $\alpha = 1/(\mu - 1)$ with $\ell = N - d \ge 1$ and $r = N - m\ell \ge 1$, both $r\mu - S_1 \ge 0$ and the exact two-sided moment sandwich hold:
+  \begin{equation}\label{eq:sandwich}
+    \frac{S_1^2}{r} \;\le\; S_2 \;\le\; S_1^2 + (r - 1)\bigl(r\mu^2 - 2\mu S_1\bigr),
+  \end{equation}
+  equivalently $F_\mu(N, d) \coloneqq r S_2 - S_1^2 \ge 0$ and
+  \begin{equation}\label{eq:rayleigh-E}
+    E_\mu(N, d) \;\coloneqq\; r(r - 1)\mu^2 - 2(r - 1)S_1\mu + S_1^2 - S_2 \;\ge\; 0.
+  \end{equation}
+  Combined with Forbidden-Gap Monotonicity~\cite{Eriksson2026_3RT8}, if any $N_0 \ge d + 1$ satisfies $r < 0$, or $r = 0$ with $(S_1, S_2) \neq (0, 0)$, or $r \ge 1$ with $r\mu < S_1$ or $E_\mu(N_0, d) < 0$, then unconditionally $N_\alpha(d) \le N_0 - 1$.
+  \item \textbf{Explicit effective sub-multiplicity linear slope law (zero Ramsey constants):} Whenever $T_1 < 2m$ (holding for every conference/Paley seed $T_1 = 2$, every even-degree Gauss period $T_1 = m$, every $s$-fold conference tensor $T_1 = m$, and cubic $D_7$ with $T_1 = 4 < 6$), setting $C_\mu \coloneqq \frac{T_2}{m} + 2\mu + \frac{2\mu\max(-T_1, 0)}{m} > \frac{T_2}{m} > 0$,~\eqref{eq:rayleigh-E} yields the completely explicit linear bound for \emph{every} $d \ge 1$:
+  \begin{equation}\label{eq:submult}
+    N_\alpha(d) \;<\; \frac{m\mu - T_1}{(m - 1)\mu - T_1 + 2}\,d + C_\mu,
+    \qquad \frac{m\mu - T_1}{(m - 1)\mu - T_1 + 2} \;<\; \frac{m}{m - 1}.
+  \end{equation}
+  In particular, for $\alpha = 1/\sqrt{5}$ ($m=2, T_1=2, \mu=1+\sqrt{5}$), \eqref{eq:submult} gives effective slope $\frac{5 - \sqrt{5}}{2} \approx 1.38197 < 2$ (and finite-dimensional strict separations over $F_\mu > 0$ via exact $\sqrt{5}$ cancellation: $E_{\mu_5}(7, 4) = -12$, $E_{\mu_5}(8, 5) = -16$, $E_{\mu_5}(9, 6) = -12$, certifying $N_{1/\sqrt{5}}(4) = 6$, $N_{1/\sqrt{5}}(5) \le 7$, $N_{1/\sqrt{5}}(6) \le 8$); for cubic $D_7$, \eqref{eq:submult} gives slope $\approx 1.357 < 1.5$ and certifies $N_{\alpha(D_7,1)}(7) \le 9$ ($F = +24, E = -24$) as well as $r \ge 2$ irrational separations (Table~\ref{tab:rayleigh}).
+  \item \textbf{Universal Seidel cubic-trace mod-12 congruence:} Every symmetric matrix $A = I_N + S \in \{-1, +1\}^{N \times N}$ ($A_{ii} = +1$) satisfies
+  \begin{equation}\label{eq:mod12}
+    \Tr(A^3) \;\equiv\; N^3 \pmod{12}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} By~\eqref{eq:gram}, every eigenvalue $\lambda_i$ ($i = 1, \dots, r$) of $A$ satisfies $\lambda_i \le \mu$. Setting $y_i \coloneqq \mu - \lambda_i \ge 0$, we have $\sum_{i=1}^r y_i = r\mu - S_1 \ge 0$ and $\sum_{i=1}^r y_i^2 = r\mu^2 - 2\mu S_1 + S_2$. Since every $y_i \ge 0$, the elementary symmetric polynomial $e_2(y_1, \dots, y_r) = \sum_{1 \le i < j \le r} y_i y_j \ge 0$ yields
+\[
+  0 \;\le\; 2 e_2(y) \;=\; \left(\sum_{i=1}^r y_i\right)^2 - \sum_{i=1}^r y_i^2
+    \;=\; (r\mu - S_1)^2 - (r\mu^2 - 2\mu S_1 + S_2)
+    \;=\; E_\mu(N, d),
+\]
+proving the upper bound of~\eqref{eq:sandwich} (while the lower bound is Cauchy--Schwarz $F_\mu = r S_2 - S_1^2 \ge 0$~\cite{Eriksson2026_3RT8}).
+
+\emph{Proof of~(2).} Let $N$ lines exist in $\R^d$ at cosine $\alpha = 1/(\mu - 1)$, with excess $\ell = N - d$ and $r = N - m\ell$. First check the slope $\gamma \coloneqq \frac{m\mu - T_1}{(m-1)\mu - T_1 + 2}$: since $\mu > 2$ is the maximum conjugate of degree $m \ge 2$, $m\mu - T_1 = \sum_{j=1}^m (\mu - \mu^{(j)}) > 0$, and $m((m-1)\mu - T_1 + 2) - (m-1)(m\mu - T_1) = 2m - T_1 > 0$, so $(m-1)\mu - T_1 + 2 > 0$ and $1 < \gamma < \frac{m}{m-1}$ (indeed $\gamma > 1 \iff \mu > 2$).
+We check all regimes of $(\ell, r)$:
+(i) If $\ell \le 0$, then $N \le d < \gamma d$, so~\eqref{eq:submult} holds trivially.
+(ii) If $\ell \ge 1$, then $r \ge 0$ by multiplicity. If $r = 0$, Theorem~2.1(1) of~\cite{Eriksson2026_3RT8} forces $N = T_2/m < C_\mu < \gamma d + C_\mu$, so~\eqref{eq:submult} holds.
+(iii) If $\ell \ge 1$ and $r \ge 1$, rewrite $E_\mu(N, d) = (r\mu - S_1)^2 - N^2 + (\ell T_2 - r\mu^2 + 2\mu S_1) \ge 0$ as $(r\mu - S_1)^2 \ge N^2 - (\ell T_2 - r\mu^2 + 2\mu S_1)$. Because $r \ge 1$, $1 \le \ell \le N/m$, $T_2 > 0$, and $2\mu S_1 = 2\mu N - 2\mu\ell T_1 \le 2\mu\bigl(1 + \frac{\max(-T_1, 0)}{m}\bigr)N$, we obtain
+\[
+  \ell T_2 - r\mu^2 + 2\mu S_1 \;<\; \ell T_2 + 2\mu S_1 \;\le\; \left(\frac{T_2}{m} + 2\mu + \frac{2\mu\max(-T_1, 0)}{m}\right) N \;=\; C_\mu N,
+\]
+whence $(r\mu - S_1)^2 \ge N^2 - C_\mu N$. If $N \le C_\mu$, then $N < \gamma d + C_\mu$ holds immediately; if $N > C_\mu$, then $N^2 - C_\mu N > (N - C_\mu)^2$ (as the difference is $C_\mu(N - C_\mu) > 0$), and since $r\mu - S_1 \ge 0$, taking square roots gives
+\[
+  r\mu - S_1 \;>\; N - C_\mu \;\Longleftrightarrow\; (N - m\ell)\mu - (N - \ell T_1) \;>\; N - C_\mu.
+\]
+Substituting $\ell = N - d$ yields $N\bigl((m-1)\mu - T_1 + 2\bigr) < (m\mu - T_1)d + C_\mu$. Since $T_1 < 2m$ (so $2m - T_1 \ge 1$) and $\mu > 2$, we have $(m-1)\mu - T_1 + 2 = (m-1)(\mu - 2) + (2m - T_1) \ge (m-1)(\mu - 2) + 1 > 1$; dividing by $(m-1)\mu - T_1 + 2 > 1$ gives $N < \gamma d + C_\mu$, proving~\eqref{eq:submult} unconditionally for every $d \ge 1$.
+
+For $C_6$ ($\mu = 1 + \sqrt{5}, \mu^2 = 6 + 2\sqrt{5}, m = 2, T_1 = 2, T_2 = 12$) at $\ell = 3$ and $r \in \{1, 2, 3\}$ ($N_0 = 6 + r$, $d = 3 + r$), we have $S_1 = N_0 - 6 = r$ and $S_2 = (6+r)^2 - 36 = 12r + r^2$. Remarkably, the $\sqrt{5}$ coefficient of $E_{\mu_5}(6+r, 3+r)$ is $2r(r-1) - 2(r-1)r = 0$, leaving the pure integer value $6r(r-1) - 2(r-1)r + r^2 - (12r + r^2) = 4r^2 - 16r \in \{-12, -16, -12\} < 0$ for $r \in \{1, 2, 3\}$ (whereas $F_{\mu_5} = r(12r + r^2) - r^2 \in \{12, 52, 126\} > 0$). By Forbidden-Gap Monotonicity, $N_{1/\sqrt{5}}(4) \le 6$ (matching the icosahedron $C_6$, hence exact equality $N_{1/\sqrt{5}}(4) = 6$), $N_{1/\sqrt{5}}(5) \le 7$, and $N_{1/\sqrt{5}}(6) \le 8$. Similarly, on $D_7$ at $d = 7, N_0 = 10$ ($\ell = 3, m = 3, r = 1, S_1 = -2, S_2 = 28$), $F = +24 > 0$ while $E = S_1^2 - S_2 = -24 < 0$, proving $N_{\alpha(D_7, 1)}(7) \le 9$.
+
+\emph{Proof of~(3).} Expanding $\Tr(A^3) = \sum_{i,j,k=1}^N A_{ij} A_{jk} A_{ki}$ by the number of distinct indices: the $N$ diagonal triples ($i=j=k$) contribute $N$; the $3N(N-1)$ triples with two distinct indices contribute $A_{ii} A_{ij}^2 = +1$ each (total $3N(N-1)$); and each unordered triple $\{i < j < k\}$ occurs $6$ times with value $t_{ijk} = A_{ij} A_{jk} A_{ki} \in \{\pm 1\}$. Since $t_{ijk} \equiv 1 \pmod 2$, we have $\sum_{i<j<k} t_{ijk} \equiv \binom{N}{3} \pmod 2$, whence $6\sum_{i<j<k} t_{ijk} \equiv 6\binom{N}{3} = N(N-1)(N-2) \pmod{12}$. Adding $N + 3N(N-1) + N(N-1)(N-2) = N^3$ yields~\eqref{eq:mod12}.
+\end{proof}
+
+\section{Hadamard--Walsh Multi-Rank Schur Borders}
+\label{sec:hadamard}
+
+A Sylvester--Hadamard matrix $H_h \in \{\pm 1\}^{h \times h}$ of order $h = 2^a$ ($a \ge 1$,~\cite{Sylvester1867}) normalized with first row $\mathbf{1}_h^T$ supplies $h - 1$ mutually orthogonal sign vectors $w_1, \dots, w_{h-1} \in \{\pm 1\}^h$ satisfying $\mathbf{1}_h^T w_j = 0$ and $w_i^T w_j = h\delta_{ij}$. Whenever $h \mid t$, repeating each $w_j$ periodically $t/h$ times yields $h - 1$ mutually orthogonal vectors $\tilde{w}_1, \dots, \tilde{w}_{h-1} \in \{\pm 1\}^t$ orthogonal to $\mathbf{1}_t$.
+
+\begin{theorem}[Hadamard--Walsh Multi-Rank Schur Borders \& Elimination of the Schur-Limited Phase]
+\label{thm:hadamard}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Multi-rank block Schur complement and Loewner criterion (arbitrary symmetric $\pm 1$ seeds):} Let $A \in \{-1, +1\}^{n \times n}$ be \emph{any} symmetric matrix (not necessarily regular) with diagonal $+1$ and maximum eigenvalue $\mu = \lambda_{\max}(A) > 2$ of multiplicity $k \ge 1$. Let $h \mid t$ be any Hadamard order (in particular $h = 2^a \mid t$), choose $1 \le r \le h - 1$, and partition $u \ge 0$ border indices into $r$ balanced blocks of sizes $u_1, \dots, u_r$ ($\sum u_j = u$, $\max_j u_j = \lceil u/r \rceil$). Setting $z_j \coloneqq \mathbf{1}_n \otimes \tilde{w}_j \in \{\pm 1\}^{nt}$ and $B \coloneqq [z_1 \mathbf{1}_{u_1}^T \mid \dots \mid z_r \mathbf{1}_{u_r}^T]$, define
+  \begin{equation}\label{eq:hadamard-gram}
+    G_{t,u}^{(r)} \;\coloneqq\;
+    \begin{pmatrix}
+      t\mu I_{nt} - A \otimes J_t & B \\
+      B^T & (t\mu - 2)I_u + J_u
+    \end{pmatrix}.
+  \end{equation}
+  Then $z_1, \dots, z_r$ are mutually orthogonal eigenvectors of $G_0 = t\mu I_{nt} - A \otimes J_t$ with eigenvalue $t\mu > 0$, and the generalized Schur complement of $G_0$ in $G_{t,u}^{(r)}$ is
+  \begin{equation}\label{eq:hadamard-schur}
+    S_{\mathrm{Schur}}^{(r)} \;=\; (t\mu - 2)I_u + J_u - \frac{n}{\mu}\diag(J_{u_1}, \dots, J_{u_r})
+    \;\succeq\; (t\mu - 2)I_u - \frac{n}{\mu}\diag(J_{u_1}, \dots, J_{u_r}).
+  \end{equation}
+  Consequently, whenever $\lceil u/r \rceil < \frac{\mu(t\mu - 2)}{n}$ (a condition that is \emph{exact} whenever $r \mid u$ and $r \ge 2$), $G_{t,u}^{(r)} \succeq 0$ of exact rank $nt - k + u$, proving
+  \[
+    N_{\frac{1}{t\mu - 1}}(nt - k + u) \;\ge\; nt + u
+    \qquad \forall\, 0 \le u \le r\left(\left\lceil \frac{\mu(t\mu - 2)}{n} \right\rceil - 1\right),
+  \]
+  with asymptotic border slope $\mathrm{slope}_{\mathrm{Schur}}^{(r)} = \frac{r\mu^2}{n}$.
+  \item \textbf{Complete closure of the Gauss-period Schur-limited phase:} For \emph{every} even degree $m = 2r_0 \ge 4$ and \emph{every} prime $p \equiv 1 \pmod{2m}$, the Gauss-period half-coset family $D$ of~\cite[Theorem~4.1]{Eriksson2026_3RT8} satisfies
+  \begin{equation}\label{eq:hadamard-beats-gal}
+    \mathrm{slope}_{\mathrm{Gal}}(m, p) \;=\; \sqrt{p^2 + mp + m - 1} - p \;<\; \frac{m + 1}{2}
+    \;\le\; r \;<\; \frac{r\mu_{\max}(D)^2}{p} \;=\; \mathrm{slope}_{\mathrm{Schur}}^{(r)}(m, p)
+  \end{equation}
+  for every $r \ge \lceil (m+1)/2 \rceil = r_0 + 1$. In particular, for any power of two $h = 2^a \ge r_0 + 2$ (e.g., $h = 4$ for $m = 4$; $h = 8$ for $m \in \{6, 8, 10, 12\}$) and every $t \in h\Z_{>0}$ sufficiently large (so that the $O(1)$ offset is absorbed),
+  \[
+    N_{\frac{1}{t\mu_{\max}(D) - 1}}(d) \;=\; d + \frac{p - 1}{m}
+    \qquad \forall\, d \in \bigl[\, pt - k,\;\; pt - k + u_{\mathrm{CS}}(t) \,\bigr],
+  \]
+  completely eliminating the rank-$1$ Schur-limited phase across all infinitely many primes $p \equiv 1 \pmod{2m}$ (upgrading $(4, 97)$ from $0.956\times$ to $2.49\times$, $(6, 37)$ from $0.967\times$ to $5.13\times$, and $(8, 97)$ with primitive root $g = 5$ from $0.744\times$ to $4.37\times$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} Because $\mathbf{1}_t^T \tilde{w}_j = 0$, we have $(A \otimes J_t) z_j = (A\mathbf{1}_n) \otimes (J_t \tilde{w}_j) = (A\mathbf{1}_n) \otimes \mathbf{0}_t = \mathbf{0}$ regardless of whether $\mathbf{1}_n$ is an eigenvector of $A$; hence $G_0 z_j = t\mu z_j$ and $G_0^+ z_j = (t\mu)^{-1} z_j$. Mutual orthogonality $\tilde{w}_i^T \tilde{w}_j = t\delta_{ij}$ gives $z_i^T G_0^+ z_j = \frac{nt}{t\mu}\delta_{ij} = \frac{n}{\mu}\delta_{ij}$, so $B^T G_0^+ B = \frac{n}{\mu}\diag(J_{u_1}, \dots, J_{u_r})$, proving the equality in~\eqref{eq:hadamard-schur}. Since $J_u = \mathbf{1}_u\mathbf{1}_u^T \succeq 0$, the Loewner lower bound in~\eqref{eq:hadamard-schur} holds immediately. The eigenvalues of $(t\mu - 2)I_u - \frac{n}{\mu}\diag(J_{u_1}, \dots, J_{u_r})$ are $t\mu - 2 > 0$ and $(t\mu - 2) - \frac{n}{\mu} u_j$ ($1 \le j \le r$), all strictly positive whenever $\max_j u_j = \lceil u/r \rceil < \frac{\mu(t\mu - 2)}{n}$. Moreover, when $u_1 = \dots = u_r = q$ and $r \ge 2$, any block-contrast vector $(\alpha_1\mathbf{1}_q, \dots, \alpha_r\mathbf{1}_q)$ with $\sum \alpha_j = 0$ lies in $\ker(J_u)$ and is an eigenvector of $S_{\mathrm{Schur}}^{(r)}$ with exact eigenvalue $(t\mu - 2) - \frac{n}{\mu} q$, proving exactness. By generalized Schur rank additivity~\cite{HornJohnson2013}, $G_{t,u}^{(r)} \succeq 0$ of exact rank $nt - k + u$.
+
+\emph{Proof of~(2).} By~\cite[Theorem~4.1(2)]{Eriksson2026_3RT8}, $T_2 = m(p+1)$ and $\mu_{\max}(D) > 1 + \sqrt{p}$, whence $\mu_{\max}(D)^2 > p$. Meanwhile,
+\[
+  (2p + m + 1)^2 - 4(p^2 + mp + m - 1) \;=\; 4p + m^2 - 2m + 5 \;>\; 0
+\]
+for all $m \ge 4$ and $p \ge 2m + 1$ (verified in Lean~4 as \texttt{gauss\_even\_galois\_slope\_lt\_half\_m\_plus\_one}), giving $\sqrt{p^2 + mp + m - 1} - p < (m+1)/2$. Taking $r \ge \lceil (m+1)/2 \rceil = r_0 + 1$ immediately yields~\eqref{eq:hadamard-beats-gal}.
+\end{proof}
+
+\section{Non-Cyclic Elementary Abelian \texorpdfstring{$(\Z/2\Z)^s$}{(Z/2Z)\textasciicircum s} Conference Tensor Hierarchies}
+\label{sec:conf-tensor}
+
+\begin{theorem}[Elementary Abelian $(\Z/2\Z)^s$ Higher-Degree Conference Hierarchies]
+\label{thm:conf-tensor}
+Let $s \ge 2$, and let $C_{2h_1}, \dots, C_{2h_s}$ be symmetric conference matrices of orders $2h_i \equiv 2 \pmod 4$ ($h_i \ge 3$ odd, $C_{2h_i}^2 = p_i I_{2h_i}$ with $p_i \coloneqq 2h_i - 1$) such that $p_1, \dots, p_s$ are multiplicatively independent in $\Q^\times / (\Q^\times)^2$ (in particular, any $s$ distinct Paley primes $p_i \equiv 1 \pmod 4$). Define the symmetric $\pm 1$ matrix
+\[
+  A \;\coloneqq\; \bigotimes_{i=1}^s \bigl(I_{2h_i} + C_{2h_i}\bigr) \;\in\; \{-1, +1\}^{n \times n},
+  \qquad n \coloneqq 2^s \prod_{i=1}^s h_i, \qquad k \coloneqq \prod_{i=1}^s h_i.
+\]
+\begin{enumerate}
+  \item \textbf{Non-cyclic Galois group $(\Z/2\Z)^s$ and higher-degree conference saturation:} The diagonal of $A$ is $+1$, and its spectrum consists exclusively of the $m \coloneqq 2^s$ Galois conjugates $\mu_\epsilon = \prod_{i=1}^s (1 + \epsilon_i\sqrt{p_i})$ ($\epsilon \in \{\pm 1\}^s$), each of multiplicity exactly $k = n / 2^s$ (zero trivial remainder). The largest eigenvalue $\mu \coloneqq \prod_{i=1}^s (1 + \sqrt{p_i})$ generates the multi-quadratic field $K = \Q(\sqrt{p_1}, \dots, \sqrt{p_s})$ of exact degree $m = 2^s$ with non-cyclic Galois group $\Gal(K/\Q) \cong (\Z/2\Z)^s$ and traces $T_1(\mu) = 2^s = m$, $T_2(\mu) = 2^s n = m n$.
+  \item \textbf{Exact all-$s \ge 2$, all-$t \ge 1$ sharpness:} For every $s \ge 2$ and every integer $t \ge 1$,
+  \begin{equation}\label{eq:conf-tensor-sharp}
+    N_{\frac{1}{t\prod_{i=1}^s(1 + \sqrt{2h_i - 1}) - 1}}\!\left((2^s t - 1)\prod_{i=1}^s h_i\right) \;=\; 2^s t \prod_{i=1}^s h_i.
+  \end{equation}
+  \item \textbf{Linear-width consecutive-dimension intervals under $2^s \mid t$:} Whenever $2^s \mid t$, the Hadamard border of Theorem~\ref{thm:hadamard}(1) with $r = 2^s - 1$ satisfies
+  \[
+    \mathrm{slope}_{\mathrm{Gal}} \;=\; \sqrt{n^2 + 2^s n} - n \;<\; 2^{s-1} \;\le\; 2^s - 1 \;<\; \frac{(2^s - 1)\mu^2}{n} \;=\; \mathrm{slope}_{\mathrm{Schur}}^{(2^s - 1)},
+  \]
+  yielding full Galois-limited consecutive-dimension intervals $N_\alpha(d) = d + k$ of exact asymptotic linear width $(\sqrt{n^2 + 2^s n} - n)t$ (approaching $2^{s-1}t$ as $n \to \infty$) for all sufficiently large $t \in 2^s\Z_{>0}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} Since each $I_{2h_i} + C_{2h_i}$ is symmetric with $\pm 1$ entries, diagonal $+1$, and eigenvalues $1 \pm \sqrt{p_i}$ (each of multiplicity $h_i$), the Kronecker product $A$ has $\pm 1$ entries, diagonal $+1$, and eigenvalues $\mu_\epsilon = \prod_{i=1}^s (1 + \epsilon_i\sqrt{p_i})$ each of multiplicity $k = \prod h_i$. Expanding $\mu = \sum_{S \subseteq \{1,\dots,s\}} \prod_{i \in S} \sqrt{p_i}$, the $2^s$ square-root monomials form a $\Q$-basis of $K = \Q(\sqrt{p_1}, \dots, \sqrt{p_s})$ by multiplicative independence of $p_1, \dots, p_s$ mod squares (Kummer theory). Hence $\sigma_\epsilon \in \Gal(K/\Q) \cong (\Z/2\Z)^s$ fixes $\mu$ if and only if $\epsilon_i = +1$ for all $i$; thus $\Q(\mu) = K$ has exact degree $m = 2^s$. Multiplicativity of traces gives $T_1 = \prod_{i=1}^s 2 = 2^s$ and $T_2 = \prod_{i=1}^s 4h_i = 2^s n$.
+
+\emph{Proof of~(2).} The blow-up $G_0 = t\mu I_{nt} - A \otimes J_t$ gives $N_\alpha(nt - k) \ge nt$. For $N_0 = nt + 1$ and $\ell_0 = k + 1$: at $t = 1$, $m\ell_0 = 2^s(k+1) = n + 2^s \ge n + 4 > n + 1 = N_0$ (forbidden by multiplicity); for all $t \ge 1$ (since $k = \prod h_i \ge 4$ and $m = 2^s \ge 4$),
+\[
+  \ell_0 T_2(t\mu) - N_0^2 \;=\; (k + 1) m n t^2 - (nt + 1)^2 \;=\; m n t^2 - 2nt - 1 \;\ge\; 4nt^2 - 2nt - 1 \;>\; 0,
+\]
+forbidding $N_0$ for all $t \ge 2$ (where $m\ell_0 < N_0$) by~\cite[Theorem~2.1]{Eriksson2026_3RT8}.
+
+\emph{Proof of~(3).} Since $(2n + m)^2 - 4(n^2 + mn) = m^2 > 0$, we have $\mathrm{slope}_{\mathrm{Gal}} = \sqrt{n^2 + mn} - n < m/2 = 2^{s-1}$. On the other hand, $(1 + \sqrt{2h_i - 1})^2 = 2h_i + 2\sqrt{2h_i - 1} > 2h_i$, so $\mu^2/n = \prod_{i=1}^s \frac{(1+\sqrt{2h_i-1})^2}{2h_i} > 1$, hence $\mathrm{slope}_{\mathrm{Schur}}^{(2^s - 1)} = (2^s - 1)\mu^2/n > 2^s - 1 > 2^{s-1}$ for all $s \ge 2$.
+\end{proof}
+
+\begin{remark}[Sharpness of Multiplicative Independence: Non-Disjoint Collapse of $C_6 \otimes C_6$]
+When the quadratic subfields coincide, Theorem~\ref{thm:conf-tensor}(1) fails sharply: for $C_6 \otimes C_6$ ($p_1 = p_2 = 5$, order $36$), the eigenvalues collapse to $\{6 + 2\sqrt{5}, 6 - 2\sqrt{5}, -4\}$, annihilated in $\Z^{36 \times 36}$ by $(y + 4)(y^2 - 12y + 16) = y^3 - 8y^2 - 32y + 64$ (degree $2$ instead of $4$, verified in our adversarial \texttt{pytest} suite). In contrast, for disjoint $C_6 \otimes C_{14}$ ($p_1 = 5, p_2 = 13$, order $84$), $Q(y) = y^4 - 4y^3 - 160y^2 - 192y + 2304$ annihilates $A_{84}$ identically in $\Z^{84 \times 84}$ with exact degree~$4$ and Galois group $(\Z/2\Z)^2$.
+\end{remark}
+
+\section{Composite-Conductor Kronecker--Weber Abelian Hierarchies}
+\label{sec:dp-tensor}
+
+\begin{theorem}[Composite-Conductor Tensor Circulants $D_{p_1} \otimes \dots \otimes D_{p_s}$]
+\label{thm:dp-tensor}
+Let $5 \le p_1 < p_2 < \dots < p_s$ be distinct odd primes ($s \ge 2$), let $A_{p_i} \in \{-1, +1\}^{p_i \times p_i}$ be the balanced Chebyshev--cosecant circulants of~\cite[Theorem~3.1]{Eriksson2026_3RT8} with degrees $m_i = (p_i - 1)/2$, and form
+\[
+  A \;\coloneqq\; A_{p_1} \otimes A_{p_2} \otimes \dots \otimes A_{p_s} \;\in\; \{-1, +1\}^{n \times n},
+  \qquad n \coloneqq \prod_{i=1}^s p_i.
+\]
+\begin{enumerate}
+  \item \textbf{Non-cyclic abelian Galois group inside $\Q(\zeta_{p_1\cdots p_s})^+$:} The largest eigenvalue $\mu \coloneqq \prod_{i=1}^s \csc(\pi/(2p_i))$ has multiplicity exactly $k = 2^s$, generates the composite cyclotomic subfield $K = \Q(\zeta_{p_1})^+ \cdots \Q(\zeta_{p_s})^+ \subset \Q(\zeta_{p_1\cdots p_s})^+$ of exact degree $m = \prod_{i=1}^s \frac{p_i - 1}{2}$ with non-cyclic abelian Galois group $\Gal(K/\Q) \cong \prod_{i=1}^s (\Z/m_i\Z)$, and satisfies $T_2(\mu) = 2^{-s}\prod_{i=1}^s (p_i^2 - 1)$.
+  \item \textbf{Universal sharpness for pairs, triples, and quadruples:} Whenever
+  \begin{equation}\label{eq:dp-tensor-cond}
+    \left(1 + \frac{1}{2^s}\right)\prod_{i=1}^s \left(1 - \frac{1}{p_i^2}\right) \;>\; 1,
+  \end{equation}
+  we have $(2^s + 1)T_2(\mu) > n^2$. In particular, for \emph{every} pair of odd primes $5 \le p_1 < p_2$ (ratio $\ge 288/245 \approx 1.176$), \emph{every} triple $5 \le p_1 < p_2 < p_3$ (ratio $\ge 1.049$), and \emph{every} quadruple with $p_1 \ge 7$ (ratio $\ge 1.023$), we obtain exact all-$t \ge 1$ sharpness:
+  \begin{equation}\label{eq:dp-tensor-sharp}
+    N_{\frac{1}{t\prod_{i=1}^s \csc(\pi/(2p_i)) - 1}}\!\left(t\prod_{i=1}^s p_i - 2^s\right) \;=\; t\prod_{i=1}^s p_i
+    \qquad \forall\, t \ge 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} Because the primes $p_1, \dots, p_s$ are pairwise distinct, the cyclotomic fields $\Q(\zeta_{p_1}), \dots, \Q(\zeta_{p_s})$ have pairwise coprime discriminants and are therefore linearly disjoint over $\Q$~\cite{Washington1997}. Hence the maximal real subfields $\Q(\zeta_{p_i})^+$ are linearly disjoint, and $\Gal(K/\Q) \cong \prod_{i=1}^s \Gal(\Q(\zeta_{p_i})^+/\Q) \cong \prod_{i=1}^s (\Z/m_i\Z)$. By~\cite[Theorem~3.1(1)]{Eriksson2026_3RT8}, the conjugates of $\mu_1^{(p_i)} = \csc(\pi/(2p_i))$ have strictly decreasing moduli $|\mu^{(u_i)}| = \csc(u_i\pi/(2p_i)) > 1 = |c_0^{(p_i)}|$. Therefore, for any non-identity automorphism $\sigma = (\sigma_1, \dots, \sigma_s) \in \Gal(K/\Q)$, at least one factor satisfies $|\sigma_i(\mu_1^{(p_i)})| < \mu_1^{(p_i)}$, whence $|\sigma(\mu)| < \mu$ strictly! Thus $\mu$ has trivial stabilizer in $\Gal(K/\Q)$, proving $\Q(\mu) = K$ of exact degree $m = \prod m_i$ and confirming that $\mu$ strictly exceeds every other eigenvalue of $A$ (including products involving $c_0^{(p_i)} = \pm 1$) with multiplicity exactly $k = 2^s$. Multiplicativity of $T_2$ across linearly disjoint factors yields $T_2(\mu) = \prod_{i=1}^s \frac{p_i^2 - 1}{2} = 2^{-s}\prod_{i=1}^s (p_i^2 - 1)$.
+
+\emph{Proof of~(2).} The blow-up $G_0 = t\mu I_{nt} - A \otimes J_t$ is PSD of exact rank $nt - 2^s$, establishing the lower bound $N_\alpha(nt - 2^s) \ge nt$ for every $t \ge 1$. For the matching upper bound with $N_0 = nt + 1$ and $\ell_0 = 2^s + 1$, we have $\ell_0 T_2(\mu)/n^2 = (1 + 2^{-s})\prod_{i=1}^s (1 - p_i^{-2})$. For every pair $5 \le p_1 < p_2$ ($p_2 \ge 7$), $5(p_1^2 - 1)(p_2^2 - 1) - 4 p_1^2 p_2^2 = (p_1^2 - 5)(p_2^2 - 5) - 20 \ge 4p_1(6p_2 + 2) - 20 > 16 p_1 p_2 + 4$ (formally verified in Lean~4 as \texttt{dp\_pair\_tensor\_trace\_margin} and \texttt{dp\_pair\_tensor\_all\_t\_sharpness}), proving $4(nt + 1)^2 < 5 t^2(p_1^2 - 1)(p_2^2 - 1)$, i.e., $(nt + 1)^2 < 5 t^2 T_2$ for every $t \ge 1$. For triples ($s = 3$) and quadruples ($s = 4, p_1 \ge 7$), rewrite the target inequality $(nt + 1)^2 < \ell_0 t^2 T_2(\mu)$ as
+\[
+  \left(1 + \frac{1}{nt}\right)^2 \;<\; \left(1 + \frac{1}{2^s}\right)\prod_{i=1}^s \left(1 - \frac{1}{p_i^2}\right).
+\]
+Since the left-hand side is strictly decreasing in $n$ and $t$ while the right-hand side is strictly increasing in each $p_i$, verifying the strict inequality at $t = 1$ on the minimal tuples $(5, 7, 11)$ ($n = 385$: $386^2 = 148{,}996 < 155{,}520 = 9 \cdot 17{,}280$) and $(7, 11, 13, 17)$ ($n = 17{,}017$: $17{,}018^2 < 17 \cdot 17{,}418{,}240$, both proved in Lean~4) establishes $(nt + 1)^2 < \ell_0 t^2 T_2$ for all larger triples, all quadruples with $p_1 \ge 7$, and every $t \ge 1$. Combined with multiplicity exclusion whenever $m\ell_0 \ge N_0$, $N_0 = nt + 1$ is forbidden for all $t \ge 1$, yielding~\eqref{eq:dp-tensor-sharp}.
+\end{proof}
+
+\section{Exact Zero-Float \texorpdfstring{$\Q[y]/(f(y))$ $LDL^T$}{Q[y]/(f(y)) LDLT} Realizations, Tables, and Figure}
+\label{sec:certs}
+
+\begin{theorem}[Zero-Float Multi-Rank Hadamard and Non-Cyclic Abelian $LDL^T$ Certification]
+\label{thm:certs}
+Using exact Sturm real-root isolation and exact pivoted $LDL^T$ over $\Q[y]/(f(y))$ with full $N \times N$ entry-by-entry reconstruction $P G P^T = L D L^T$ (zero floating-point operations, zero \texttt{ast.Div}), all five configurations in Table~\ref{tab:certs} are unconditionally certified as real PSD equiangular Gram matrices of exact rank~$d$: three rank-$3$ Hadamard--Walsh borders (including unbalanced block partition $u = 10 = 4 + 3 + 3$ on $D_7$), biquadratic $C_6 \otimes C_{14}$ ($N = 84, d = 63$, $\Gal \cong (\Z/2\Z)^2$), and composite-conductor $D_5 \otimes D_7$ ($N = 35, d = 31$, $\Gal \cong \Z/2\Z \times \Z/3\Z$).
+\end{theorem}
+
+Table~\ref{tab:rayleigh} lists representative exact $\Q[y]/(f(y))$ Rayleigh-cone strict separations over Master Cauchy--Schwarz, Table~\ref{tab:certs} records all five full-matrix $LDL^T$ certificates, and Figure~\ref{fig:m3} visualizes all three main phenomena.
+
+\begin{table}[t]
+\centering
+\caption{Selected exact $\Q[y]/(f(y))$-certified Rayleigh-cone strict separations ($E_\mu < 0$ while $F_\mu \ge 0$), contrasting $r = 1$ pure-integer exclusions ($E = S_1^2 - S_2$), $r \ge 2$ quadratic cancellation ($T_1 = m = 2$), and genuine $r = 2$ irrational-field exclusions ($23$ dimensions certified in total).}
+\label{tab:rayleigh}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccccl@{}}
+\toprule
+Seed Family & $m$ & $\mathrm{slope}_{\mathrm{Ray}}$ vs.\ $\frac{m}{m-1}$ & $d$ & $r$ & CS Cap & Ray.\ Cap & Exact Certificate Note \\
+\midrule
+$C_6$ ($\alpha = 1/\sqrt{5}$) & $2$ & $1.382$ vs.\ $2.000$ & $4$ & $1$ & $\le 7$ & $\le 6$ & Exact $N_{1/\sqrt{5}}(4) = 6$ ($E = -12$) \\
+$C_6$ ($\alpha = 1/\sqrt{5}$) & $2$ & $1.382$ vs.\ $2.000$ & $5$ & $2$ & $\le 9$ & $\le 7$ & $\sqrt{5}$ cancels ($E = -16$) \\
+$C_6$ ($\alpha = 1/\sqrt{5}$) & $2$ & $1.382$ vs.\ $2.000$ & $6$ & $3$ & $\le 11$ & $\le 8$ & $\sqrt{5}$ cancels ($E = -12$) \\
+$C_{14}$ ($\alpha = 1/\sqrt{13}$) & $2$ & $1.566$ vs.\ $2.000$ & $9$ & $2$ & $\le 17$ & $\le 15$ & $\sqrt{13}$ cancels ($E = -32$) \\
+$C_{18}$ ($\alpha = 1/\sqrt{17}$) & $2$ & $1.610$ vs.\ $2.000$ & $11$ & $2$ & $\le 21$ & $\le 19$ & $\sqrt{17}$ cancels ($E = -40$) \\
+$D_7$ (cubic) & $3$ & $1.357$ vs.\ $1.500$ & $10$ & $2$ & $\le 14$ & $\le 13$ & Irrational $\Q[y]/(Q_7)$ ($E = 2y^2{+}4y{-}96$) \\
+$D_{11}$ (quintic) & $5$ & $1.209$ vs.\ $1.250$ & $18$ & $2$ & $\le 22$ & $\le 21$ & Irrational $\Q[y]/(Q_{11})$ ($E = 2y^2{+}4y{-}240$) \\
+Gauss $(4, 17)$ & $4$ & $1.261$ vs.\ $1.333$ & $17$ & $2$ & $\le 22$ & $\le 21$ & Irrational $\Q[y]/(Q_{17}^{(4)})$ ($E = 2y^2{-}4y{-}120$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Full $N \times N$ entry-by-entry $P G P^T = L D L^T$ zero-float certificates over $\Q[y]/(f(y))$ for multi-rank Hadamard borders and non-cyclic Kronecker--Weber abelian tensor hierarchies.}
+\label{tab:certs}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Certificate ID & Family / Border & $m$ & $\Gal(K/\Q)$ & $N$ & $\rank(G)=d$ & Minimal Polynomial $Q(y)$ \\
+\midrule
+\texttt{D5\_H4\_r3\_t4\_u9} & $D_5$, $H_4$ ($r=3$, $t=4, u=9$) & $2$ & $\Z/2\Z$ & $29$ & $27$ & $y^2 - 2y - 4$ \\
+\texttt{D7\_H4\_r3\_t4\_u9} & $D_7$, $H_4$ ($r=3$, $t=4, u=9$) & $3$ & $\Z/3\Z$ & $37$ & $35$ & $y^3 - 4y^2 - 4y + 8$ \\
+\texttt{D7\_H4\_r3\_t4\_u10\_unbal} & $D_7$, $H_4$ ($4{+}3{+}3$, $t=4$) & $3$ & $\Z/3\Z$ & $38$ & $36$ & $y^3 - 4y^2 - 4y + 8$ \\
+\texttt{C6xC14\_Klein4} & $C_6 \otimes C_{14}$ ($t=1$) & $4$ & $(\Z/2\Z)^2$ & $84$ & $63$ & $y^4 - 4y^3 - 160y^2 - 192y + 2304$ \\
+\texttt{D5xD7\_Z2xZ3} & $D_5 \otimes D_7$ ($t=1$) & $6$ & $\Z/2\Z{\times}\Z/3\Z$ & $35$ & $31$ & $y^6 - 8y^5 - 112y^4 + 128y^3 + 1792y^2 - 1024y - 4096$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_hadamard_rayleigh.pdf}
+\caption{Three-panel summary of Theorems~\ref{thm:rayleigh}--\ref{thm:dp-tensor}.
+\textbf{(a)} Effective Ramsey-free Galois--Rayleigh upper bound $E_\mu \ge 0$ (slope $\approx 1.382$) vs.\ bare multiplicity/Cauchy--Schwarz ($6$ at $d = 3$; $2d - 1$ for $d \ge 4$) and the non-effective JTYZZ asymptotic reference $d + o(d)$ ($k(\lambda) = \infty$) at $\alpha = 1/\sqrt{5}$, certifying exact $N_{1/\sqrt{5}}(4) = 6$.
+\textbf{(b)} Multi-rank Hadamard--Walsh Schur borders ($h \in \{4, 8\}$) eliminating the rank-$1$ Schur-limited phase across Gauss-period families including $(4, 97)$, $(6, 37)$, and $(8, 97)$ (least primitive root $g = 5$).
+\textbf{(c)} Non-cyclic Kronecker--Weber tensor trace margins $(k+1)T_2/n^2 > 1$ across $(\Z/2\Z)^s$ conference tensors and composite-conductor $D_{p_1}\otimes\dots\otimes D_{p_s}$ families.}
+\label{fig:m3}
+\end{figure}
+
+\section{Open Problems}
+\label{sec:open}
+
+\begin{enumerate}
+  \item \textbf{Tightening the Galois--Rayleigh slope toward JTYZZ:} For $\alpha = 1/\sqrt{5}$, where $\lambda = (\sqrt{5}-1)/2 < 1$ has $k(\lambda) = \infty$ and JTYZZ~\cite{JTYZZ2021} gives the non-effective asymptotic $N_{1/\sqrt{5}}(d) = d + o(d)$, Theorem~\ref{thm:rayleigh} lowers the effective Ramsey-free linear ceiling from $2d$ to $\frac{5-\sqrt{5}}{2}d \approx 1.382\,d$ (eliminating over $61\%$ of the excess above $d$). Can incorporating the third-moment Hankel inequality on $y_i = \mu - \lambda_i \ge 0$ together with $\Tr(A^3) \equiv N^3 \pmod{12}$ push the effective Ramsey-free linear slope even closer to~$1$?
+  \item \textbf{Non-abelian Galois realizations:} Theorems~\ref{thm:conf-tensor} and~\ref{thm:dp-tensor} realize arbitrary elementary abelian and product-cyclic groups inside $\Q(\zeta_n)^+$. Can non-circulant strongly regular or association-scheme Seidel matrices realize non-abelian totally real Galois groups (such as $S_3$ or $A_4$) with exact all-$t$ sharpness?
+\end{enumerate}
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\end{document}

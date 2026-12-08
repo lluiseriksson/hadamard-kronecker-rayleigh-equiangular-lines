@@ -1,0 +1,215 @@
+{
+  "ast_audit": {
+    "float_literals": 0,
+    "float_calls": 0,
+    "ast_div_nodes": 0,
+    "sha256": "8ef3e9600c00cf83d6503f29be7bbb56a1b98e49bf660640156db871ef272951"
+  },
+  "theorem1_rayleigh_exact_separations": [
+    {
+      "seed": "C_6",
+      "d": 4,
+      "cs_cap": 7,
+      "rayleigh_cap": 6
+    },
+    {
+      "seed": "C_6",
+      "d": 5,
+      "cs_cap": 9,
+      "rayleigh_cap": 7
+    },
+    {
+      "seed": "C_6",
+      "d": 6,
+      "cs_cap": 11,
+      "rayleigh_cap": 8
+    },
+    {
+      "seed": "C_6",
+      "d": 7,
+      "cs_cap": 13,
+      "rayleigh_cap": 10
+    },
+    {
+      "seed": "C_6",
+      "d": 8,
+      "cs_cap": 15,
+      "rayleigh_cap": 11
+    },
+    {
+      "seed": "C_6",
+      "d": 9,
+      "cs_cap": 17,
+      "rayleigh_cap": 12
+    },
+    {
+      "seed": "C_14",
+      "d": 8,
+      "cs_cap": 15,
+      "rayleigh_cap": 14
+    },
+    {
+      "seed": "C_14",
+      "d": 9,
+      "cs_cap": 17,
+      "rayleigh_cap": 15
+    },
+    {
+      "seed": "C_14",
+      "d": 10,
+      "cs_cap": 19,
+      "rayleigh_cap": 16
+    },
+    {
+      "seed": "C_18",
+      "d": 10,
+      "cs_cap": 19,
+      "rayleigh_cap": 18
+    },
+    {
+      "seed": "C_18",
+      "d": 11,
+      "cs_cap": 21,
+      "rayleigh_cap": 19
+    },
+    {
+      "seed": "C_18",
+      "d": 12,
+      "cs_cap": 23,
+      "rayleigh_cap": 20
+    },
+    {
+      "seed": "D_7",
+      "d": 7,
+      "cs_cap": 10,
+      "rayleigh_cap": 9
+    },
+    {
+      "seed": "D_7",
+      "d": 9,
+      "cs_cap": 13,
+      "rayleigh_cap": 12
+    },
+    {
+      "seed": "D_7",
+      "d": 10,
+      "cs_cap": 14,
+      "rayleigh_cap": 13
+    },
+    {
+      "seed": "D_7",
+      "d": 11,
+      "cs_cap": 16,
+      "rayleigh_cap": 15
+    },
+    {
+      "seed": "D_7",
+      "d": 12,
+      "cs_cap": 17,
+      "rayleigh_cap": 16
+    },
+    {
+      "seed": "D_11",
+      "d": 13,
+      "cs_cap": 16,
+      "rayleigh_cap": 15
+    },
+    {
+      "seed": "D_11",
+      "d": 17,
+      "cs_cap": 21,
+      "rayleigh_cap": 20
+    },
+    {
+      "seed": "D_11",
+      "d": 18,
+      "cs_cap": 22,
+      "rayleigh_cap": 21
+    },
+    {
+      "seed": "Gauss_4_17",
+      "d": 16,
+      "cs_cap": 21,
+      "rayleigh_cap": 20
+    },
+    {
+      "seed": "Gauss_4_17",
+      "d": 17,
+      "cs_cap": 22,
+      "rayleigh_cap": 21
+    },
+    {
+      "seed": "Gauss_4_17",
+      "d": 19,
+      "cs_cap": 25,
+      "rayleigh_cap": 24
+    }
+  ],
+  "theorem1_mod12_matrices_verified": 24,
+  "theorem2_hadamard_ldlt_certs": [
+    {
+      "label": "D5_H4_r3_t4_u9",
+      "N": 29,
+      "rank_d": 27,
+      "degree": 2,
+      "full_recon": true
+    },
+    {
+      "label": "D7_H4_r3_t4_u9",
+      "N": 37,
+      "rank_d": 35,
+      "degree": 3,
+      "full_recon": true
+    },
+    {
+      "label": "D7_H4_r3_t4_u10_unbal",
+      "N": 38,
+      "rank_d": 36,
+      "degree": 3,
+      "full_recon": true
+    }
+  ],
+  "theorem3_biquadratic_c6_c14_cert": {
+    "N": 84,
+    "rank_d": 63,
+    "degree": 4,
+    "galois_group": "Z/2 x Z/2",
+    "Q_low_to_high": [
+      2304,
+      -192,
+      -160,
+      -4,
+      1
+    ],
+    "mu_interval": [
+      "250044195/16777216",
+      "125023251/8388608"
+    ],
+    "annihilator_exact_Z84": true,
+    "full_ldlt_recon": true,
+    "paley_pairs_lt_100_verified": 55
+  },
+  "theorem4_composite_d5_d7_cert": {
+    "N": 35,
+    "rank_d": 31,
+    "degree": 6,
+    "galois_group": "Z/2 x Z/3",
+    "Q_low_to_high": [
+      -4096,
+      -1024,
+      1792,
+      128,
+      -112,
+      -8,
+      1
+    ],
+    "mu_interval": [
+      "487973653/33554432",
+      "60997219/4194304"
+    ],
+    "full_ldlt_recon": true,
+    "odd_prime_pairs_le_101_verified": 276
+  },
+  "total_exact_assertions": 426,
+  "status": "ALL_PASS_ZERO_FLOAT"
+}

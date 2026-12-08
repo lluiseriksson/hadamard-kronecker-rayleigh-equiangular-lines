@@ -1,0 +1,29 @@
+import HadamardRayleigh
+
+#print axioms HadamardRayleigh.e2_nonneg_of_all_nonneg
+#print axioms HadamardRayleigh.rayleigh_cone_identity
+#print axioms HadamardRayleigh.rayleigh_cone_nonneg_from_remainder
+#print axioms HadamardRayleigh.rayleigh_sub_multiplicity_slope_strict
+#print axioms HadamardRayleigh.seidel_cubic_trace_mod12_identity
+#print axioms HadamardRayleigh.icosahedron_rayleigh_strict_separations
+#print axioms HadamardRayleigh.d7_rayleigh_strict_separation_d7
+
+#print axioms HadamardRayleigh.walsh_h4_orthogonality
+#print axioms HadamardRayleigh.hadamard_block_positivity_criterion
+#print axioms HadamardRayleigh.gauss_even_galois_slope_lt_half_m_plus_one
+#print axioms HadamardRayleigh.gauss_even_hadamard_slope_beats_galois
+#print axioms HadamardRayleigh.hadamard_h4_closes_m4_all_primes
+#print axioms HadamardRayleigh.hadamard_h8_closes_m6_to_m12
+
+#print axioms HadamardRayleigh.conf_tensor_traces_exact
+#print axioms HadamardRayleigh.conf_tensor_t1_multiplicity_obstruction
+#print axioms HadamardRayleigh.conf_tensor_all_t_trace_obstruction
+#print axioms HadamardRayleigh.conf_tensor_galois_slope_lt_half_m
+#print axioms HadamardRayleigh.conf_tensor_hadamard_beats_galois
+#print axioms HadamardRayleigh.biquadratic_c6_c14_exact_invariants
+
+#print axioms HadamardRayleigh.dp_pair_tensor_trace_margin
+#print axioms HadamardRayleigh.dp_pair_tensor_all_t_sharpness
+#print axioms HadamardRayleigh.dp_triple_tensor_5_7_11_all_t
+#print axioms HadamardRayleigh.dp_quad_tensor_7_11_13_17_all_t
+#print axioms HadamardRayleigh.d5_d7_minpoly_newton_invariants

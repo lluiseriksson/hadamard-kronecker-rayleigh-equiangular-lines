@@ -1,0 +1,24 @@
+'HadamardRayleigh.e2_nonneg_of_all_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardRayleigh.rayleigh_cone_identity' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.rayleigh_cone_nonneg_from_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardRayleigh.rayleigh_sub_multiplicity_slope_strict' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.seidel_cubic_trace_mod12_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardRayleigh.icosahedron_rayleigh_strict_separations' does not depend on any axioms
+'HadamardRayleigh.d7_rayleigh_strict_separation_d7' does not depend on any axioms
+'HadamardRayleigh.walsh_h4_orthogonality' does not depend on any axioms
+'HadamardRayleigh.hadamard_block_positivity_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardRayleigh.gauss_even_galois_slope_lt_half_m_plus_one' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.gauss_even_hadamard_slope_beats_galois' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.hadamard_h4_closes_m4_all_primes' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.hadamard_h8_closes_m6_to_m12' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.conf_tensor_traces_exact' depends on axioms: [propext]
+'HadamardRayleigh.conf_tensor_t1_multiplicity_obstruction' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.conf_tensor_all_t_trace_obstruction' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.conf_tensor_galois_slope_lt_half_m' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.conf_tensor_hadamard_beats_galois' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.biquadratic_c6_c14_exact_invariants' does not depend on any axioms
+'HadamardRayleigh.dp_pair_tensor_trace_margin' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.dp_pair_tensor_all_t_sharpness' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.dp_triple_tensor_5_7_11_all_t' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.dp_quad_tensor_7_11_13_17_all_t' depends on axioms: [propext, Quot.sound]
+'HadamardRayleigh.d5_d7_minpoly_newton_invariants' does not depend on any axioms
